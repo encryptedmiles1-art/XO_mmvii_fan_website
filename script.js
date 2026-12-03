@@ -10,7 +10,7 @@ const kissland =
 console.log(kissland);
 
 const bbtm =
-  document.getElemnetById("bbtm");
+  document.getElementById("bbtm");
 
 console.log(bbtm);
 
