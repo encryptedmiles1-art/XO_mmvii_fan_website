@@ -1,42 +1,42 @@
 console.log("THE EMOTIONLESS EMOTIONIONS");
 const trilogy =
-  document.getElemntById("trilogy");
+  document.getElementById("trilogy");
 
-console.log("trilogy");
+console.log(trilogy);
 
 const kissland =
-  document.getElemntById("kissland");
+  document.getElementById("kissland");
 
-console.log("kissland");
+console.log(kissland);
 
 const bbtm =
-  document.getElemntById("bbtm");
+  document.getElemnetById("bbtm");
 
-console.log("bbtm");
+console.log(bbtm);
 
 const starboy =
-  document.getElemntById("starboy");
+  document.getElementById("starboy");
 
-console.log("starboy");
+console.log(starboy);
 
 const mdm =
-  document.getElemntById("mdm");
+  document.getElementById("mdm");
 
-console.log("mdm");
+console.log(mdm);
 
-const after-hours =
-  document.getElemntById("after-hours");
+const afterhours =
+  document.getElementById("after-hours");
 
-console.log("after-hours");
+console.log(afterhours);
 
-const downfm =
-  document.getElemntById("downfm");
+const dawnfm =
+  document.getElementById("dawnfm");
 
-console.log("downfm");
+console.log(dawnfm);
 
-const hurry-up-tomorrow =
-  document.getElemntById("hurry-up-tomorrow");
+const hurryuptomorrow =
+  document.getElementById("hurry-up-tomorrow");
 
-console.log("hurry-up-tomorrow");
+console.log(hurryuptomorrow);
 
 
