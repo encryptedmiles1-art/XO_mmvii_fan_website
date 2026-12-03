@@ -40,3 +40,12 @@ const hurryuptomorrow =
 console.log(hurryuptomorrow);
 
 
+trilogy.style.background =  "lenear-gradiant(135deg, black, white)";
+kissland.style.background =  "lenear-gradiant(135deg, #071e18, #030b09";
+bbtm.style.backgroundColor =  "brown";
+starboy.style.background =  "lenear-gradiant(135deg, red, blue";
+mdm.style.backgroundColor =  "red";
+afterhours.style.backgroundColor =  "red";
+dawnfm.style.backgroundColor =  "#071e18";
+hurryuptomorrow.style.background =  "lenear-gradiant(to left, brown, black)";
+
