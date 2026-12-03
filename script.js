@@ -1,1 +1,1 @@
-consel.log("welcome to xo world");
+console.log("welcome to xo world");
