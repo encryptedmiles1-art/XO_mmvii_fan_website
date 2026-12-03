@@ -40,33 +40,137 @@ nav a {
   font-size: 14px;
   transition: 0.3s;
 }
+/* =========================
+   GLOBAL RESET
+========================= */
 
-nav a:hover {
-  color: white;
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: #080808;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+
+/* =========================
+   NAVIGATION
+========================= */
+
+header {
+    width: 100%;
+    padding: 25px 8%;
+    background: rgba(8, 8, 8, 0.95);
+    border-bottom: 1px solid #222;
+    position: relative;
+    z-index: 10;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+nav h2 {
+    color: #e0b0ff;
+    letter-spacing: 4px;
+    font-size: 22px;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+}
+
+nav a {
+    color: #aaa;
+    text-decoration: none;
+    font-size: 13px;
+    letter-spacing: 1px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: white;
+}
+
+
+/* =========================
+   HOME / HERO
+========================= */
+
 #home {
-  min-height: 85vh;
-  display: flex;
-  flex-direction: flex;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  padding: 30px;
+    min-height: 90vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 40px 20px;
+    background:
+        radial-gradient(circle at center, #25152e 0%, #080808 65%);
+}
+
+.hero-content {
+    max-width: 800px;
+}
+
+.hero-label {
+    color: #c49bdc;
+    font-size: 12px;
+    letter-spacing: 5px;
+    margin-bottom: 25px;
 }
 
 #home h1 {
-  color: #e0b0ff;
-  font-size: 60px;
-  letter-spacing: 5px;
+    font-size: clamp(90px, 18vw, 170px);
+    color: #e0b0ff;
+    letter-spacing: 15px;
+    text-shadow: 0 0 35px rgba(224, 176, 255, 0.3);
 }
 
-#home p {
-  color: #aaaaaa;
-  font-size: 18px;
-  margin-top: 20px;
+#home h2 {
+    font-size: 20px;
+    letter-spacing: 8px;
+    margin-top: 10px;
 }
-/* ERA SECTIONS */
+
+.hero-description {
+    color: #aaa;
+    font-size: 15px;
+    line-height: 1.8;
+    margin: 25px 0 35px;
+}
+
+.explore-btn {
+    display: inline-block;
+    padding: 14px 35px;
+    border: 1px solid #c49bdc;
+    color: white;
+    text-decoration: none;
+    letter-spacing: 3px;
+    font-size: 12px;
+    transition: 0.3s;
+}
+
+.explore-btn:hover {
+    background: #c49bdc;
+    color: black;
+}
+
+
+/* =========================
+   ERA SECTIONS
+========================= */
 
 .era {
     min-height: 100vh;
@@ -74,27 +178,119 @@ nav a:hover {
     justify-content: center;
     align-items: center;
     text-align: center;
-    padding: 40px;
+    padding: 60px 25px;
+    position: relative;
+    overflow: hidden;
 }
 
 .era-content {
-    max-width: 700px;
+    max-width: 750px;
+}
+
+.era-content > p:first-child {
+    font-size: 12px;
+    letter-spacing: 5px;
+    color: #c5c5c5;
 }
 
 .era-content h2 {
-    font-size: 65px;
-    letter-spacing: 8px;
-    margin: 25px 0;
+    font-size: clamp(38px, 7vw, 75px);
+    letter-spacing: 5px;
+    margin: 30px 0;
 }
 
+.era-content > p:nth-of-type(2) {
+    max-width: 650px;
+    margin: 0 auto;
+    color: #c2c2c2;
+    font-size: 16px;
+    line-height: 1.9;
+}
+
+.era-content a {
+    display: inline-block;
+    margin-top: 40px;
+    color: white;
+    text-decoration: none;
+    font-size: 12px;
+    letter-spacing: 3px;
+    border-bottom: 1px solid rgba(255,255,255,0.6);
+    padding-bottom: 8px;
+    transition: 0.3s;
+}
+
+.era-content a:hover {
+    color: #e0b0ff;
+    border-color: #e0b0ff;
+}
+
+
+/* =========================
+   INDIVIDUAL ALBUM ERAS
+========================= */
+
 .trilogy {
-    background-color: #160d20;
+    background: linear-gradient(135deg, #1c1025, #080808);
 }
 
 .kissland {
-    background-color: #071b13;
+    background: linear-gradient(135deg, #071e18, #030b09);
+}
+
+.bbtm {
+    background: linear-gradient(135deg, #302016, #100a08);
+}
+
+.starboy {
+    background: linear-gradient(135deg, #170d25, #080808);
+}
+
+.mdm {
+    background: linear-gradient(135deg, #250b16, #080808);
 }
 
 .after-hours {
-    background-color: #240909;
+    background: linear-gradient(135deg, #380909, #100303);
+}
+
+.dawnfm {
+    background: linear-gradient(135deg, #24201a, #090909);
+}
+
+.hurry-up-tomorrow {
+    background: linear-gradient(135deg, #171717, #050505);
+}
+
+
+/* =========================
+   MOBILE RESPONSIVENESS
+========================= */
+
+@media (max-width: 600px) {
+
+    header {
+        padding: 20px 5%;
+    }
+
+    nav h2 {
+        font-size: 17px;
+        letter-spacing: 2px;
+    }
+
+    nav ul {
+        gap: 12px;
+    }
+
+    nav a {
+        font-size: 11px;
+    }
+
+    .era-content h2 {
+        letter-spacing: 2px;
+    }
+
+    .era-content > p:nth-of-type(2) {
+        font-size: 14px;
+    }
+
   }
