@@ -8,6 +8,11 @@ const kissland =
 
 console.log("kissland");
 const beaty_behind_the_madness =
-  document.getElemntById("beaty_behind_the_madness");
+  document.getElemntById("bbtm");
 
-console.log("beaty_behind_the_madness");
+console.log("bbtm");
+const beaty_behind_the_madness =
+  document.getElemntById("bbtm");
+
+console.log("bbtm");
+
