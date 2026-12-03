@@ -66,3 +66,35 @@ nav a:hover {
   font-size: 18px;
   margin-top: 20px;
 }
+/* ERA SECTIONS */
+
+.era {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 40px;
+}
+
+.era-content {
+    max-width: 700px;
+}
+
+.era-content h2 {
+    font-size: 65px;
+    letter-spacing: 8px;
+    margin: 25px 0;
+}
+
+.trilogy {
+    background-color: #160d20;
+}
+
+.kissland {
+    background-color: #071b13;
+}
+
+.after-hours {
+    background-color: #240909;
+  }
