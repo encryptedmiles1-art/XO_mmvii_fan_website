@@ -40,9 +40,7 @@ nav a {
   font-size: 14px;
   transition: 0.3s;
 }
-/* =========================
-   GLOBAL RESET
-========================= */
+
 
 * {
     margin: 0;
@@ -61,9 +59,7 @@ body {
 }
 
 
-/* =========================
-   NAVIGATION
-========================= */
+
 
 header {
     width: 100%;
@@ -105,9 +101,7 @@ nav a:hover {
 }
 
 
-/* =========================
-   HOME / HERO
-========================= */
+
 
 #home {
     min-height: 90vh;
@@ -168,9 +162,6 @@ nav a:hover {
 }
 
 
-/* =========================
-   ERA SECTIONS
-========================= */
 
 .era {
     min-height: 100vh;
@@ -224,56 +215,57 @@ nav a:hover {
     border-color: #e0b0ff;
 }
 
-
-/* =========================
-   INDIVIDUAL ALBUM ERAS
-========================= */
-
 .trilogy {
-    /* Black, charcoal and silver */
-    background: linear-gradient(135deg, #555454 0%, #292929 45%, #080808 100%);
+
+    background-image: url("trilogy.jpg");
+    background-size: cover;
+    background-position: center;
 }
 
 .kissland {
-    /* Teal, emerald green and cyan */
-    background: linear-gradient(135deg, #9bbda0 0%, #286e68 45%, #061e20 100%);
+      background-image: url("kissland.jpg");
+      background-size: cover;
+      background-position: center;
 }
 
 .bbtm {
-    /* Black and distressed grayscale */
-    background: linear-gradient(135deg, #454545 0%, #202020 50%, #050505 100%);
+      background-image: url("bbtm.jpg");
+      background-size: cover;
+      background-position: center;
 }
 
 .starboy {
-    /* Vibrant red, crimson and electric blue */
-    background: linear-gradient(135deg, #fa1740 0%, #c60030 50%, #071d57 100%);
+      background-image: url("Starboy.jpg");
+      background-size: cover;
+      background-position: center;
 }
 
 .mdm {
-    /* Burnt orange, dark brown and black */
-    background: linear-gradient(135deg, #542b19 0%, #25130e 45%, #030303 100%);
+    background-image: url("mdm.jpg");
+    background-size: cover;
+    background-position: center;
 }
 
 .after-hours {
-    /* Pale green, olive and warm golden tones */
-    background: linear-gradient(135deg, #a5b49a 0%, #58634a 45%, #1a1b12 100%);
+       background-image: url("Afterhours.jpg");
+    background-size: cover;
+    background-position: center;
 }
 
 .dawnfm {
-    /* Icy blue, cyan and deep black */
-    background: linear-gradient(135deg, #527e9c 0%, #203e52 50%, #05090d 100%);
+    background-image: url("dawnfm.jpg");
+    background-size: cover;
+    background-position: center;
 }
 
 .hurry-up-tomorrow {
-    /* Silver, pale lavender and black */
-    background: linear-gradient(135deg, #a9a1c9 0%, #555166 45%, #08080c 100%);
+      background-image: url("Hurry-up-tomorrow.jpg");
+      background-size: cover;
+      background-position: center;
 }
 
 
 
-/* =========================
-   MOBILE RESPONSIVENESS
-========================= */
 
 @media (max-width: 600px) {
 
