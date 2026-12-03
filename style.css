@@ -218,20 +218,23 @@ nav a:hover {
 .trilogy {
 
     background-image: url("trilogy.jpg");
-    background-size: cover;
+    background-size: contain;
     background-position: center;
+    background-repeat: no-repeat;
 }
 
 .kissland {
       background-image: url("kissland.jpg");
-      background-size: cover;
-      background-position: center;
+     background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
 }
 
 .bbtm {
       background-image: url("bbtm.jpg");
-      background-size: cover;
-      background-position: center;
+      background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
 }
 
 .starboy {
@@ -248,8 +251,9 @@ nav a:hover {
 
 .after-hours {
        background-image: url("Afterhours.jpg");
-    background-size: cover;
+    background-size: contain;
     background-position: center;
+    background-repeat: no-repeat;
 }
 
 .dawnfm {
