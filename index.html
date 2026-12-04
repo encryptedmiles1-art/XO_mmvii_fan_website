@@ -1,244 +1,181 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>XO WORLD</title>
-
+    <meta name="theme-color" content="#080808">
+    <meta name="description" content="XO WORLD — a fan-made journey through the music, eras, and universe of The Weeknd.">
+    <title>XO WORLD — Enter the Universe</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
-
-    <header>
-        <nav>
-            <h2>XO WORLD</h2>
-
-            <ul>
-                <li><a href="#home">Home</a></li>
-                <li><a href="#trilogy">Music</a></li>
-                <li><a href="#about">About</a></li>
-            </ul>
+    <header class="site-header">
+        <a class="brand" href="#home" aria-label="XO World home">XO<span>.</span></a>
+        <nav aria-label="Main navigation">
+            <a href="#home">Home</a>
+            <a href="#trilogy">The eras</a>
+            <a href="#about">About</a>
         </nav>
+        <a class="header-mark" href="#trilogy">A FAN UNIVERSE <span>✳</span></a>
     </header>
 
     <main>
-
-        <!-- HOME -->
-
-        <section id="home">
-
-            <div class="hero-content">
-
-                <p class="hero-label">WELCOME TO THE UNIVERSE</p>
-
-                <h1>XO</h1>
-
-                <h2>ENTER THE WORLD</h2>
-
-                <p class="hero-description">
-                    A universe beyond music.
-                    A home for the XO community.
-                </p>
-
-                <a href="#trilogy" class="explore-btn">EXPLORE</a>
-
+        <section id="home" class="hero">
+            <div class="hero-orbit hero-orbit-one"></div>
+            <div class="hero-orbit hero-orbit-two"></div>
+            <div class="hero-inner">
+                <p class="eyebrow"><span class="eyebrow-line"></span> THE SOUND. THE STORIES. THE UNIVERSE.</p>
+                <h1>WELCOME TO<br><span>XO WORLD.</span></h1>
+                <p class="hero-copy">More than a discography. A journey through the eras, emotions, and worlds behind the music.</p>
+                <a class="button-link" href="#trilogy">EXPLORE THE ERAS <span>↘</span></a>
             </div>
-
+            <div class="hero-bottom"><span>AN UNOFFICIAL FAN EXPERIENCE</span><span>SCROLL TO EXPLORE ↓</span></div>
         </section>
-
-
-        <!-- TRILOGY -->
 
         <section id="trilogy" class="era trilogy">
-            <img
-                class="era-artwork"
-                src="trilogy.jpg"
-                alt="trilogy album art work"
-                >
-
-            <div class="era-content">
-
-                <p>THE BEGINNING OF XO</p>
-
-                <h2>TRILOGY</h2>
-
-                <p>
-                    Three mixtapes. One dark universe.
-                    A journey through late nights, lost love,
-                    temptation, and the shadows of a rising star.
-                </p>
-
-                <a href="#kissland">DISCOVER MORE</a>
-
+            <div class="era-layout">
+                <div class="artwork-frame">
+                    <span class="artwork-index">01 / 08</span>
+                    <img class="era-artwork" src="trilogy.jpg" alt="Trilogy album artwork" loading="lazy">
+                    <span class="artwork-caption">THE ORIGIN</span>
+                </div>
+                <div class="era-content">
+                    <p class="era-kicker">THE BEGINNING OF XO <span>— 2011–2012</span></p>
+                    <h2>TRILOGY</h2>
+                    <p class="era-description">Three mixtapes. One dark universe. A journey through late nights, lost love, temptation, and the shadows of a rising star.</p>
+                    <a class="era-next" href="#kissland">ENTER THE NEXT ERA <span>↘</span></a>
+                </div>
             </div>
-
         </section>
-
-
 
         <section id="kissland" class="era kissland">
-
-            <div class="era-content">
-
-                <p>THE WORLD BEYOND</p>
-
-                <h2>KISS LAND</h2>
-
-                <p>
-                    A strange new world of neon lights,
-                    isolation, and obsession. Where unfamiliar
-                    places become beautiful nightmares.
-                </p>
-
-                <a href="#bbtm">DISCOVER MORE</a>
-
+            <div class="era-layout">
+                <div class="artwork-frame">
+                    <span class="artwork-index">02 / 08</span>
+                    <img class="era-artwork" src="kissland.jpg" alt="Kiss Land album artwork" loading="lazy">
+                    <span class="artwork-caption">A BEAUTIFUL NIGHTMARE</span>
+                </div>
+                <div class="era-content">
+                    <p class="era-kicker">THE WORLD BEYOND <span>— 2013</span></p>
+                    <h2>KISS LAND</h2>
+                    <p class="era-description">A strange new world of neon lights, isolation, and obsession. Where unfamiliar places become beautiful nightmares.</p>
+                    <a class="era-next" href="#bbtm">ENTER THE NEXT ERA <span>↘</span></a>
+                </div>
             </div>
-
         </section>
-
-
-        <!-- BEAUTY BEHIND THE MADNESS -->
 
         <section id="bbtm" class="era bbtm">
-
-            <div class="era-content">
-
-                <p>THE RISE TO FAME</p>
-
-                <h2>BEAUTY BEHIND THE MADNESS</h2>
-
-                <p>
-                    Darkness meets the spotlight. A collision
-                    of fame, desire, heartbreak, and the struggle
-                    between two sides of a rising icon.
-                </p>
-
-                <a href="#starboy">DISCOVER MORE</a>
-
+            <div class="era-layout">
+                <div class="artwork-frame">
+                    <span class="artwork-index">03 / 08</span>
+                    <img class="era-artwork" src="bbtm.jpg" alt="Beauty Behind the Madness album artwork" loading="lazy">
+                    <span class="artwork-caption">LIGHT MEETS DARKNESS</span>
+                </div>
+                <div class="era-content">
+                    <p class="era-kicker">THE RISE TO FAME <span>— 2015</span></p>
+                    <h2>BEAUTY BEHIND THE MADNESS</h2>
+                    <p class="era-description">Darkness meets the spotlight. A collision of fame, desire, heartbreak, and the struggle between two sides of a rising icon.</p>
+                    <a class="era-next" href="#starboy">ENTER THE NEXT ERA <span>↘</span></a>
+                </div>
             </div>
-
         </section>
-
-
-        <!-- STARBOY -->
 
         <section id="starboy" class="era starboy">
-
-            <div class="era-content">
-
-                <p>REBIRTH OF A STAR</p>
-
-                <h2>STARBOY</h2>
-
-                <p>
-                    A new identity. A different sound.
-                    The old world disappears as a new star takes over.
-                </p>
-
-                <a href="#mdm">DISCOVER MORE</a>
-
+            <div class="era-layout">
+                <div class="artwork-frame">
+                    <span class="artwork-index">04 / 08</span>
+                    <img class="era-artwork" src="Starboy.jpg" alt="Starboy album artwork" loading="lazy">
+                    <span class="artwork-caption">A NEW IDENTITY</span>
+                </div>
+                <div class="era-content">
+                    <p class="era-kicker">REBIRTH OF A STAR <span>— 2016</span></p>
+                    <h2>STARBOY</h2>
+                    <p class="era-description">A new identity. A different sound. The old world disappears as a new star takes over.</p>
+                    <a class="era-next" href="#mdm">ENTER THE NEXT ERA <span>↘</span></a>
+                </div>
             </div>
-
         </section>
-
-
-        <!-- MY DEAR MELANCHOLY -->
 
         <section id="mdm" class="era mdm">
-
-            <div class="era-content">
-
-                <p>LOVE IN ITS DARKEST FORM</p>
-
-                <h2>MY DEAR MELANCHOLY,</h2>
-
-                <p>
-                    Six songs drenched in heartbreak, regret,
-                    and longing. A short but deeply personal
-                    return to the darkness.
-                </p>
-
-                <a href="#after-hours">DISCOVER MORE</a>
-
+            <div class="era-layout">
+                <div class="artwork-frame">
+                    <span class="artwork-index">05 / 08</span>
+                    <img class="era-artwork" src="mdm.jpg" alt="My Dear Melancholy album artwork" loading="lazy">
+                    <span class="artwork-caption">LOVE IN ITS DARKEST FORM</span>
+                </div>
+                <div class="era-content">
+                    <p class="era-kicker">A RETURN TO THE DARK <span>— 2018</span></p>
+                    <h2>MY DEAR<br>MELANCHOLY,</h2>
+                    <p class="era-description">Six songs drenched in heartbreak, regret, and longing. A short but deeply personal return to the darkness.</p>
+                    <a class="era-next" href="#after-hours">ENTER THE NEXT ERA <span>↘</span></a>
+                </div>
             </div>
-
         </section>
-
-
-        <!-- AFTER HOURS -->
 
         <section id="after-hours" class="era after-hours">
-
-            <div class="era-content">
-
-                <p>LOST IN THE NIGHT</p>
-
-                <h2>AFTER HOURS</h2>
-
-                <p>
-                    Behind the flashing lights and endless nights
-                    lies a man confronting his mistakes, loneliness,
-                    and the consequences of his own choices.
-                </p>
-
-                <a href="#dawnfm">DISCOVER MORE</a>
-
+            <div class="era-layout">
+                <div class="artwork-frame">
+                    <span class="artwork-index">06 / 08</span>
+                    <img class="era-artwork" src="Afterhours.jpg" alt="After Hours album artwork" loading="lazy">
+                    <span class="artwork-caption">LOST IN THE NIGHT</span>
+                </div>
+                <div class="era-content">
+                    <p class="era-kicker">LOST IN THE NIGHT <span>— 2020</span></p>
+                    <h2>AFTER<br>HOURS</h2>
+                    <p class="era-description">Behind the flashing lights and endless nights lies a man confronting his mistakes, loneliness, and the consequences of his own choices.</p>
+                    <a class="era-next" href="#dawnfm">ENTER THE NEXT ERA <span>↘</span></a>
+                </div>
             </div>
-
         </section>
-
-
-        <!-- DAWN FM -->
 
         <section id="dawnfm" class="era dawnfm">
-
-            <div class="era-content">
-
-                <p>A JOURNEY THROUGH PURGATORY</p>
-
-                <h2>DAWN FM</h2>
-
-                <p>
-                    A mysterious radio station between life
-                    and the afterlife. A journey through regret,
-                    acceptance, and the search for peace.
-                </p>
-
-                <a href="#hurry-up-tomorrow">DISCOVER MORE</a>
-
+            <div class="era-layout">
+                <div class="artwork-frame">
+                    <span class="artwork-index">07 / 08</span>
+                    <img class="era-artwork" src="dawnfm.jpg" alt="Dawn FM album artwork" loading="lazy">
+                    <span class="artwork-caption">A PLACE BETWEEN WORLDS</span>
+                </div>
+                <div class="era-content">
+                    <p class="era-kicker">A JOURNEY THROUGH PURGATORY <span>— 2022</span></p>
+                    <h2>DAWN FM</h2>
+                    <p class="era-description">A mysterious radio station between life and the afterlife. A journey through regret, acceptance, and the search for peace.</p>
+                    <a class="era-next" href="#hurry-up-tomorrow">ENTER THE NEXT ERA <span>↘</span></a>
+                </div>
             </div>
-
         </section>
-
-
-        <!-- https://encryptedmiles1-art.github.io/XO_mmvii_fan_website/ -->
 
         <section id="hurry-up-tomorrow" class="era hurry-up-tomorrow">
-
-            <div class="era-content">
-
-                <p>THE FINAL CHAPTER</p>
-
-                <h2>HURRY UP TOMORROW</h2>
-
-                <p>
-                    The closing chapter of a journey spanning years.
-                    A confrontation with identity, mortality,
-                    and the person behind the music.
-                </p>
-
-                <a href="#home">RETURN TO TOP</a>
-
+            <div class="era-layout">
+                <div class="artwork-frame">
+                    <span class="artwork-index">08 / 08</span>
+                    <img class="era-artwork" src="Hurry-up-tomorrow.jpg" alt="Hurry Up Tomorrow album artwork" loading="lazy">
+                    <span class="artwork-caption">THE FINAL CHAPTER</span>
+                </div>
+                <div class="era-content">
+                    <p class="era-kicker">THE FINAL CHAPTER <span>— 2025</span></p>
+                    <h2>HURRY UP<br>TOMORROW</h2>
+                    <p class="era-description">The closing chapter of a journey spanning years. A confrontation with identity, mortality, and the person behind the music.</p>
+                    <a class="era-next" href="#about">CONTINUE THE JOURNEY <span>↘</span></a>
+                </div>
             </div>
-
         </section>
 
+        <section id="about" class="about-section">
+            <p class="eyebrow"><span class="eyebrow-line"></span> THIS IS XO WORLD</p>
+            <h2>ONE UNIVERSE.<br><span>COUNTLESS FEELINGS.</span></h2>
+            <p>XO WORLD is an unofficial fan-made experience celebrating the music, visuals, and evolving eras of The Weeknd. Built for the fans who find a whole world inside every album.</p>
+            <a class="button-link" href="#home">BACK TO THE BEGINNING <span>↑</span></a>
+        </section>
     </main>
 
+    <footer>
+        <a class="brand" href="#home">XO<span>.</span></a>
+        <p>UNOFFICIAL FAN-MADE PROJECT · NOT AFFILIATED WITH THE WEEKND</p>
+        <a href="#home">BACK TO TOP ↑</a>
+    </footer>
     <script src="script.js"></script>
-
 </body>
-    </html>
+</html>
