@@ -1,4 +1,4 @@
-// XO WORLD — reusable album page powered by the Python API.
+// XO WORLD — album details are loaded from our Python API.
 const API_BASE_URL = "https://xo-world-api.onrender.com";
 const albumId = new URLSearchParams(window.location.search).get("album") || "kissland";
 
@@ -6,14 +6,12 @@ const statusText = document.querySelector("#album-status");
 const title = document.querySelector("#album-title");
 const year = document.querySelector("#album-year");
 const description = document.querySelector("#album-description");
-const cover = document.querySelector("#album-cover");
 const trackCount = document.querySelector("#track-count");
 const trackList = document.querySelector("#album-track-list");
 const songStory = document.querySelector("#album-song-story");
 
 const albumVisuals = {
     kissland: {
-        cover: "kissland.jpg",
         label: "2013 · THE WORLD BEYOND",
         accent: "#8fc7a7",
         glow: "rgba(38, 116, 78, 0.28)"
@@ -53,8 +51,6 @@ async function loadAlbum() {
         title.textContent = album.title;
         year.textContent = visual.label || String(album.year);
         description.textContent = album.description;
-        cover.src = visual.cover;
-        cover.alt = album.title + " album artwork";
         document.documentElement.style.setProperty("--album-accent", visual.accent);
         document.documentElement.style.setProperty("--album-glow", visual.glow);
         trackCount.textContent = String(album.songs.length).padStart(2, "0") + " TRACKS";
@@ -66,6 +62,7 @@ async function loadAlbum() {
             const button = document.createElement("button");
             button.type = "button";
             button.className = "album-track-button";
+            button.setAttribute("aria-label", `Read the story behind ${song.title}`);
 
             const number = document.createElement("span");
             number.className = "album-track-number";
@@ -87,7 +84,7 @@ async function loadAlbum() {
             if (song.track === 1) showSong(song, button);
         });
 
-        statusText.textContent = "NOW PLAYING IN YOUR IMAGINATION · EXPLORE THE ALBUM";
+        statusText.textContent = "THE KISS LAND FREQUENCY · LISTEN BELOW";
     } catch (error) {
         statusText.textContent = "WE COULDN'T LOAD THIS ALBUM.";
         statusText.classList.add("album-error");
