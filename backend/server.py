@@ -8,6 +8,7 @@ import os
 albums = {
     "kissland": {
         "title": "Kiss Land",
+        "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02e4860d5331509e2c9ee4de10",
         "year": 2013,
         "label": "2013 · THE WORLD BEYOND",
         "description": "A strange new world of neon lights, isolation, and obsession. Where unfamiliar places become beautiful nightmares.",
@@ -28,6 +29,7 @@ albums = {
     },
     "houseofballoons": {
         "title": "House of Balloons",
+        "artwork": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02274b406a7e18acebcf743079",
         "year": 2011,
         "label": "2011 · THE BEGINNING",
         "description": "The first chapter: hazy parties, temptation, vulnerability, and the dark atmosphere that introduced the XO universe.",
@@ -47,6 +49,7 @@ albums = {
     },
     "thursday": {
         "title": "Thursday",
+        "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02e01c2631218e2de27765b7d5",
         "year": 2011,
         "label": "2011 · THE SECOND CHAPTER",
         "description": "The second chapter expands the mystery: distance, obsession, fractured relationships, and the feeling of being caught between connection and escape.",
@@ -66,6 +69,7 @@ albums = {
     },
     "echoesofsilence": {
         "title": "Echoes of Silence",
+        "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e0236fb79728dbb379579cef97e",
         "year": 2011,
         "label": "2011 · THE FINAL CHAPTER",
         "description": "The final chapter turns inward: loneliness, consequences, emotional numbness, and the silence left after everything else fades.",
