@@ -644,7 +644,7 @@ class XOHandler(BaseHTTPRequestHandler):
             "message": "Welcome to XO WORLD!",
             "available_endpoints": ["/api/albums", "/api/albums/kissland",
                 "/api/albums/houseofballoons", "/api/albums/thursday",
-                "/api/albums/echoesofsilence"]
+                "/api/albums/echoesofsilence", "/api/albums/bbtm", "/api/albums/starboy", "/api/albums/mdm", "/api/albums/afterhours", "/api/albums/dawnfm", "/api/albums/hurryuptomorrow"]
         })
 
 
