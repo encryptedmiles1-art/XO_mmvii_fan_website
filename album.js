@@ -1,4 +1,4 @@
-// XO WORLD — album details and one shared Spotify player.
+// XO WORLD — one reusable album page and one Spotify player.
 const API_BASE_URL = "https://xo-world-api.onrender.com";
 const albumId = new URLSearchParams(window.location.search).get("album") || "kissland";
 
@@ -10,56 +10,54 @@ const trackCount = document.querySelector("#track-count");
 const trackList = document.querySelector("#album-track-list");
 const songStory = document.querySelector("#album-song-story");
 const spotifyEmbed = document.querySelector("#spotify-embed");
+const trackHeading = document.querySelector("#tracklist-heading");
+const backLink = document.querySelector("#album-back-link");
 
-// Spotify track URIs for the standard Kiss Land tracklist.
-const spotifyTracks = {
-    1: "spotify:track:5ZicFGBDAi9J2YCVesboUp", // Professional
-    2: "spotify:track:6LGIIPmpZa33ybzpd2Adam", // The Town
-    3: "spotify:track:4pHQ9RYFhn3W0ha5KEuMnj", // Adaptation
-    4: "spotify:track:2XvkaX3uhlusPH4CUkf47R", // Love In The Sky
-    5: "spotify:track:0IcHNm3OVC4UhyyNFLnmsw", // Belong To The World
-    6: "spotify:track:5TiqpChMv5rqzAwfRr8h1Y", // Live For
-    7: "spotify:track:3b30Kdm3nKrD352zEPCAda", // Wanderlust
-    8: "spotify:track:5FUn6vN4PDHXxqnb5LQhJQ", // Kiss Land
-    9: "spotify:track:06iCqHBiXigDk456S5L11y", // Pretty
-    10: "spotify:track:7FeSiBUEyqxlKvjGbfwKku" // Tears In The Rain
+const kissLandSpotifyTracks = {
+    1: "spotify:track:5ZicFGBDAi9J2YCVesboUp",
+    2: "spotify:track:6LGIIPmpZa33ybzpd2Adam",
+    3: "spotify:track:4pHQ9RYFhn3W0ha5KEuMnj",
+    4: "spotify:track:2XvkaX3uhlusPH4CUkf47R",
+    5: "spotify:track:0IcHNm3OVC4UhyyNFLnmsw",
+    6: "spotify:track:5TiqpChMv5rqzAwfRr8h1Y",
+    7: "spotify:track:3b30Kdm3nKrD352zEPCAda",
+    8: "spotify:track:5FUn6vN4PDHXxqnb5LQhJQ",
+    9: "spotify:track:06iCqHBiXigDk456S5L11y",
+    10: "spotify:track:7FeSiBUEyqxlKvjGbfwKku"
 };
 
 const albumVisuals = {
-    kissland: {
-        label: "2013 · THE WORLD BEYOND",
-        accent: "#8fc7a7",
-        glow: "rgba(38, 116, 78, 0.28)"
-    }
+    kissland: { accent: "#8fc7a7", glow: "rgba(38, 116, 78, 0.28)" },
+    houseofballoons: { accent: "#c6a0e2", glow: "rgba(107, 59, 139, 0.3)" },
+    thursday: { accent: "#b4a6d8", glow: "rgba(75, 62, 128, 0.3)" },
+    echoesofsilence: { accent: "#9ca7c7", glow: "rgba(55, 70, 112, 0.3)" }
 };
 
 let spotifyController = null;
 let spotifyControllerReady = false;
-let currentSpotifyUri = spotifyTracks[1];
+let currentSpotifyUri = null;
+let currentAlbum = null;
 
 function loadSpotifyTrack(trackNumber) {
-    const nextUri = spotifyTracks[trackNumber];
-
-    if (!nextUri) {
-        statusText.textContent = "THIS TRACK'S SPOTIFY LINK IS STILL BEING VERIFIED.";
-        return;
-    }
-
-    currentSpotifyUri = nextUri;
-
-    if (spotifyController && spotifyControllerReady) {
-        spotifyController.loadEntity(currentSpotifyUri);
-    }
+    const uri = kissLandSpotifyTracks[trackNumber];
+    if (!uri || !spotifyController || !spotifyControllerReady) return;
+    currentSpotifyUri = uri;
+    spotifyController.loadEntity(uri);
 }
 
 function initializeSpotifyPlayer(IFrameAPI) {
-    const initialUri = currentSpotifyUri;
+    if (!currentAlbum) return;
+
+    const isFullAlbumPlayer = currentAlbum.player_mode === "album";
+    const initialUri = isFullAlbumPlayer
+        ? currentAlbum.spotify_uri
+        : (kissLandSpotifyTracks[1] || currentAlbum.spotify_uri);
 
     IFrameAPI.createController(
         spotifyEmbed,
         {
             width: "100%",
-            height: "152",
+            height: isFullAlbumPlayer ? "352" : "152",
             uri: initialUri
         },
         (EmbedController) => {
@@ -67,13 +65,9 @@ function initializeSpotifyPlayer(IFrameAPI) {
 
             spotifyController.addListener("ready", () => {
                 spotifyControllerReady = true;
-
-                // Keep the player in sync if a different track was clicked while it loaded.
-                if (currentSpotifyUri !== initialUri) {
-                    spotifyController.loadEntity(currentSpotifyUri);
-                }
-
-                statusText.textContent = "KISS LAND FREQUENCY CONNECTED · SELECT A TRACK";
+                statusText.textContent = isFullAlbumPlayer
+                    ? "MIXTAPE PLAYER CONNECTED · CHOOSE A SONG IN THE PLAYER"
+                    : "KISS LAND FREQUENCY CONNECTED · SELECT A TRACK BELOW";
             });
 
             spotifyController.addListener("playback_started", (event) => {
@@ -84,7 +78,6 @@ function initializeSpotifyPlayer(IFrameAPI) {
 }
 
 function loadSpotifyIframeAPI() {
-    // This callback must exist before Spotify's API script finishes loading.
     window.onSpotifyIframeApiReady = initializeSpotifyPlayer;
 
     const script = document.createElement("script");
@@ -117,7 +110,11 @@ function showSong(song, selectedButton) {
     });
     selectedButton.classList.add("is-selected");
 
-    loadSpotifyTrack(song.track);
+    if (currentAlbum && currentAlbum.player_mode === "tracks") {
+        loadSpotifyTrack(song.track);
+    } else {
+        statusText.textContent = "STORY SELECTED · PLAY THIS SONG IN THE SPOTIFY PLAYER ABOVE";
+    }
 }
 
 async function loadAlbum() {
@@ -126,15 +123,28 @@ async function loadAlbum() {
         if (!response.ok) throw new Error("Album not found");
 
         const album = await response.json();
-        const visual = albumVisuals[albumId] || albumVisuals.kissland;
+        currentAlbum = album;
+        currentSpotifyUri = album.spotify_uri;
 
+        const visual = albumVisuals[albumId] || albumVisuals.kissland;
         document.title = album.title + " — XO WORLD";
         title.textContent = album.title;
-        year.textContent = visual.label || String(album.year);
+        year.textContent = album.label || String(album.year);
         description.textContent = album.description;
         document.documentElement.style.setProperty("--album-accent", visual.accent);
         document.documentElement.style.setProperty("--album-glow", visual.glow);
-        trackCount.textContent = String(album.songs.length).padStart(2, "0") + " TRACKS";
+
+        if (albumId !== "kissland") {
+            backLink.href = "trilogy.html";
+            backLink.textContent = "← BACK TO TRILOGY";
+            trackHeading.textContent = "THE TRACK STORIES";
+            trackCount.textContent = String(album.songs.length).padStart(2, "0") + " TRACKS · PLAY ABOVE";
+        } else {
+            backLink.href = "index.html#kissland";
+            backLink.textContent = "← BACK TO THE ERAS";
+            trackHeading.textContent = "THE TRACKLIST";
+            trackCount.textContent = String(album.songs.length).padStart(2, "0") + " TRACKS";
+        }
 
         trackList.replaceChildren();
 
@@ -145,7 +155,7 @@ async function loadAlbum() {
             const button = document.createElement("button");
             button.type = "button";
             button.className = "album-track-button";
-            button.setAttribute("aria-label", `Play ${song.title} and read its story`);
+            button.setAttribute("aria-label", `Read the story behind ${song.title}`);
 
             const number = document.createElement("span");
             number.className = "album-track-number";
@@ -157,19 +167,19 @@ async function loadAlbum() {
 
             const arrow = document.createElement("span");
             arrow.className = "album-track-arrow";
-            arrow.textContent = "▶";
+            arrow.textContent = "↗";
 
             button.append(number, name, arrow);
             button.addEventListener("click", () => showSong(song, button));
             item.append(button);
             trackList.append(item);
 
-            if (song.track === 1) {
-                showSong(song, button);
-            }
+            if (song.track === 1) showSong(song, button);
         });
 
-        statusText.textContent = "LOADING THE KISS LAND PLAYER...";
+        statusText.textContent = album.player_mode === "album"
+            ? "LOADING THE MIXTAPE PLAYER..."
+            : "LOADING THE KISS LAND PLAYER...";
     } catch (error) {
         statusText.textContent = "WE COULDN'T LOAD THIS ALBUM.";
         statusText.classList.add("album-error");
@@ -178,5 +188,4 @@ async function loadAlbum() {
     }
 }
 
-loadSpotifyIframeAPI();
-loadAlbum();
+loadAlbum().then(() => loadSpotifyIframeAPI());
