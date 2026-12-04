@@ -75,8 +75,13 @@ footer > a:last-child {
 }
 
 .site-header nav a:hover,
+.site-header nav a.is-active,
 footer > a:last-child:hover {
     color: white;
+}
+
+.site-header nav a.is-active {
+    color: var(--accent);
 }
 
 .header-mark span {
