@@ -1,52 +1,51 @@
-console.log("THE EMOTIONLESS EMOTIONIONS");
-const trilogy =
-  document.getElementById("trilogy");
+// XO WORLD — small scroll effects, no libraries needed.
 
-console.log(trilogy);
+const revealElements = document.querySelectorAll(
+    ".hero-inner, .era-content, .artwork-frame, .about-section > *"
+);
 
-const kissland =
-  document.getElementById("kissland");
+// Reveal elements as they enter the screen.
+const revealObserver = new IntersectionObserver(
+    (entries, observer) => {
+        entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                observer.unobserve(entry.target);
+            }
+        });
+    },
+    {
+        threshold: 0.12
+    }
+);
 
-console.log(kissland);
+revealElements.forEach((element) => {
+    element.classList.add("reveal");
+    revealObserver.observe(element);
+});
 
-const bbtm =
-  document.getElementById("bbtm");
+// Highlight the navigation link for the section currently on screen.
+const pageSections = document.querySelectorAll("main section[id]");
+const navLinks = document.querySelectorAll(".site-header nav a");
 
-console.log(bbtm);
+const sectionObserver = new IntersectionObserver(
+    (entries) => {
+        entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+                navLinks.forEach((link) => {
+                    const isCurrentSection =
+                        link.getAttribute("href") === "#" + entry.target.id;
 
-const starboy =
-  document.getElementById("starboy");
+                    link.classList.toggle("is-active", isCurrentSection);
+                });
+            }
+        });
+    },
+    {
+        rootMargin: "-35% 0px -55% 0px"
+    }
+);
 
-console.log(starboy);
-
-const mdm =
-  document.getElementById("mdm");
-
-console.log(mdm);
-
-const afterhours =
-  document.getElementById("after-hours");
-
-console.log(afterhours);
-
-const dawnfm =
-  document.getElementById("dawnfm");
-
-console.log(dawnfm);
-
-const hurryuptomorrow =
-  document.getElementById("hurry-up-tomorrow");
-
-console.log(hurryuptomorrow);
-
-/*
-trilogy.style.background =  "lenear-gradiant(135deg, black, white)";
-kissland.style.background =  "lenear-gradiant(135deg, #071e18, #030b09";
-bbtm.style.backgroundColor =  "brown";
-starboy.style.background =  "lenear-gradiant(135deg, red, blue";
-mdm.style.backgroundColor =  "red";
-afterhours.style.backgroundColor =  "red";
-dawnfm.style.backgroundColor =  "#071e18";
-hurryuptomorrow.style.background =  "lenear-gradiant(to left, brown, black)";
-*/
-
+pageSections.forEach((section) => {
+    sectionObserver.observe(section);
+});
