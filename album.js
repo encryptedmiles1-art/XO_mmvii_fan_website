@@ -1,6 +1,5 @@
-// XO WORLD — album details and Spotify track embeds.
+// XO WORLD — album details and one shared Spotify player.
 const API_BASE_URL = "https://xo-world-api.onrender.com";
-const KISS_LAND_SPOTIFY_ALBUM_ID = "3hhDpPtCFuQbppwYgsVhMO";
 const albumId = new URLSearchParams(window.location.search).get("album") || "kissland";
 
 const statusText = document.querySelector("#album-status");
@@ -10,19 +9,19 @@ const description = document.querySelector("#album-description");
 const trackCount = document.querySelector("#track-count");
 const trackList = document.querySelector("#album-track-list");
 const songStory = document.querySelector("#album-song-story");
-const spotifyPlayer = document.querySelector("#spotify-player");
+const spotifyEmbed = document.querySelector("#spotify-embed");
 
-// Verified Spotify track IDs. Each one opens an actual Spotify track embed.
+// Spotify track URIs for the standard Kiss Land tracklist.
 const spotifyTracks = {
-    1: "5ZicFGBDAi9J2YCVesboUp", // Professional
-    2: "6LGIIPmpZa33ybzpd2Adam", // The Town
-    3: "4pHQ9RYFhn3W0ha5KEuMnj", // Adaptation
-    4: "2XvkaX3uhlusPH4CUkf47R", // Love In The Sky
-    5: "0IcHNm3OVC4UhyyNFLnmsw", // Belong To The World
-    6: "5TiqpChMv5rqzAwfRr8h1Y", // Live For
-    7: "3b30Kdm3nKrD352zEPCAda", // Wanderlust
-    8: "5FUn6vN4PDHXxqnb5LQhJQ", // Kiss Land
-    9: "06iCqHBiXigDk456S5L11y"  // Pretty
+    1: "spotify:track:5ZicFGBDAi9J2YCVesboUp", // Professional
+    2: "spotify:track:6LGIIPmpZa33ybzpd2Adam", // The Town
+    3: "spotify:track:4pHQ9RYFhn3W0ha5KEuMnj", // Adaptation
+    4: "spotify:track:2XvkaX3uhlusPH4CUkf47R", // Love In The Sky
+    5: "spotify:track:0IcHNm3OVC4UhyyNFLnmsw", // Belong To The World
+    6: "spotify:track:5TiqpChMv5rqzAwfRr8h1Y", // Live For
+    7: "spotify:track:3b30Kdm3nKrD352zEPCAda", // Wanderlust
+    8: "spotify:track:5FUn6vN4PDHXxqnb5LQhJQ", // Kiss Land
+    9: "spotify:track:06iCqHBiXigDk456S5L11y"  // Pretty
 };
 
 const albumVisuals = {
@@ -33,15 +32,68 @@ const albumVisuals = {
     }
 };
 
-function loadSpotifyTrack(trackNumber) {
-    const trackId = spotifyTracks[trackNumber];
+let spotifyController = null;
+let spotifyControllerReady = false;
+let currentSpotifyUri = spotifyTracks[1];
 
-    if (trackId) {
-        spotifyPlayer.src = `https://open.spotify.com/embed/track/${trackId}?utm_source=generator&theme=0`;
-    } else {
-        // Track 10 uses the album embed until its individual track ID is verified.
-        spotifyPlayer.src = `https://open.spotify.com/embed/album/${KISS_LAND_SPOTIFY_ALBUM_ID}?utm_source=generator&theme=0`;
+function loadSpotifyTrack(trackNumber) {
+    const nextUri = spotifyTracks[trackNumber];
+
+    if (!nextUri) {
+        statusText.textContent = "THIS TRACK'S SPOTIFY LINK IS STILL BEING VERIFIED.";
+        return;
     }
+
+    currentSpotifyUri = nextUri;
+
+    if (spotifyController && spotifyControllerReady) {
+        spotifyController.loadEntity(currentSpotifyUri);
+    }
+}
+
+function initializeSpotifyPlayer(IFrameAPI) {
+    const initialUri = currentSpotifyUri;
+
+    IFrameAPI.createController(
+        spotifyEmbed,
+        {
+            width: "100%",
+            height: "152",
+            uri: initialUri
+        },
+        (EmbedController) => {
+            spotifyController = EmbedController;
+
+            spotifyController.addListener("ready", () => {
+                spotifyControllerReady = true;
+
+                // Keep the player in sync if a different track was clicked while it loaded.
+                if (currentSpotifyUri !== initialUri) {
+                    spotifyController.loadEntity(currentSpotifyUri);
+                }
+
+                statusText.textContent = "KISS LAND FREQUENCY CONNECTED · SELECT A TRACK";
+            });
+
+            spotifyController.addListener("playback_started", (event) => {
+                console.info("XO WORLD Spotify playback:", event.data.playingURI);
+            });
+        }
+    );
+}
+
+function loadSpotifyIframeAPI() {
+    // This callback must exist before Spotify's API script finishes loading.
+    window.onSpotifyIframeApiReady = initializeSpotifyPlayer;
+
+    const script = document.createElement("script");
+    script.src = "https://open.spotify.com/embed/iframe-api/v1";
+    script.async = true;
+    script.onerror = () => {
+        statusText.textContent = "SPOTIFY PLAYER COULDN'T LOAD. PLEASE REFRESH.";
+        statusText.classList.add("album-error");
+    };
+    document.body.appendChild(script);
 }
 
 function showSong(song, selectedButton) {
@@ -83,6 +135,8 @@ async function loadAlbum() {
         document.documentElement.style.setProperty("--album-glow", visual.glow);
         trackCount.textContent = String(album.songs.length).padStart(2, "0") + " TRACKS";
 
+        trackList.replaceChildren();
+
         album.songs.forEach((song) => {
             const item = document.createElement("li");
             item.className = "album-track-item";
@@ -114,7 +168,7 @@ async function loadAlbum() {
             }
         });
 
-        statusText.textContent = "KISS LAND FREQUENCY CONNECTED · SELECT A TRACK";
+        statusText.textContent = "LOADING THE KISS LAND PLAYER...";
     } catch (error) {
         statusText.textContent = "WE COULDN'T LOAD THIS ALBUM.";
         statusText.classList.add("album-error");
@@ -123,4 +177,5 @@ async function loadAlbum() {
     }
 }
 
+loadSpotifyIframeAPI();
 loadAlbum();
