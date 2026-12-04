@@ -58,7 +58,7 @@ const kisslandStatus = document.querySelector("#kissland-status");
 const kisslandSongDescription = document.querySelector("#kissland-song-description");
 
 // During local development, the Python API runs on this computer.
-const API_BASE_URL = "http://localhost:8000";
+const API_BASE_URL = "https://xo-world-api.onrender.com";
 
 if (kisslandToggle && kisslandPanel) {
     kisslandToggle.addEventListener("click", async () => {
