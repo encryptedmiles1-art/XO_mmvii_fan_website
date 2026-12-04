@@ -1,4 +1,5 @@
 from http.server import HTTPServer, BaseHTTPRequestHandler
+from urllib.parse import urlparse
 import json
 import os
 
@@ -78,10 +79,16 @@ class XOHandler(BaseHTTPRequestHandler):
 
         self.wfile.write(response)
 
-    def do_GET(self):
+    def do_HEAD(self):
+        # Render uses HEAD requests for health checks.
+        self.send_response(200)
+        self.end_headers()
 
-        if self.path == "/api/albums":
-            # Return a simple list of the albums we have.
+    def do_GET(self):
+        # Ignore query parameters so tracking tags don't break API routes.
+        path = urlparse(self.path).path
+
+        if path == "/api/albums":
             album_list = [
                 {
                     "id": album_id,
@@ -92,8 +99,8 @@ class XOHandler(BaseHTTPRequestHandler):
             ]
             self.send_json(album_list)
 
-        elif self.path.startswith("/api/albums/"):
-            album_id = self.path.split("/")[-1]
+        elif path.startswith("/api/albums/"):
+            album_id = path.split("/")[-1]
             album = albums.get(album_id)
 
             if album is None:
