@@ -21,7 +21,8 @@ const spotifyTracks = {
     6: "spotify:track:5TiqpChMv5rqzAwfRr8h1Y", // Live For
     7: "spotify:track:3b30Kdm3nKrD352zEPCAda", // Wanderlust
     8: "spotify:track:5FUn6vN4PDHXxqnb5LQhJQ", // Kiss Land
-    9: "spotify:track:06iCqHBiXigDk456S5L11y"  // Pretty
+    9: "spotify:track:06iCqHBiXigDk456S5L11y", // Pretty
+    10: "spotify:track:7FeSiBUEyqxlKvjGbfwKku" // Tears In The Rain
 };
 
 const albumVisuals = {
