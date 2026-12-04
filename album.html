@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#070b09">
+    <meta name="description" content="Explore the music and stories behind each XO WORLD album.">
+    <title>Album Experience — XO WORLD</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="album-page">
+    <header class="album-header">
+        <a class="brand" href="index.html">XO<span>.</span></a>
+        <a class="album-back" href="index.html#kissland">← BACK TO THE ERAS</a>
+    </header>
+    <main class="album-main">
+        <p class="album-loading" id="album-status">ENTERING THE ALBUM...</p>
+        <section class="album-hero" aria-labelledby="album-title">
+            <div class="album-cover-wrap">
+                <img class="album-cover" id="album-cover" src="kissland.jpg" alt="Kiss Land album artwork">
+            </div>
+            <div class="album-intro">
+                <p class="album-eyebrow">XO WORLD · THE ALBUM EXPERIENCE</p>
+                <h1 class="album-title" id="album-title">KISS LAND</h1>
+                <p class="album-year" id="album-year">2013 · THE WORLD BEYOND</p>
+                <p class="album-description" id="album-description">A strange new world of neon lights, isolation, and obsession.</p>
+            </div>
+        </section>
+        <section aria-labelledby="tracklist-heading">
+            <div class="album-section-heading">
+                <h2 id="tracklist-heading">THE TRACKLIST</h2>
+                <p id="track-count">LOADING SONGS</p>
+            </div>
+            <div class="album-content">
+                <ol class="album-track-list" id="album-track-list"></ol>
+                <article class="album-song-story" id="album-song-story" aria-live="polite">
+                    <p class="story-label">SELECT A TRACK</p>
+                    <h3>The story behind the sound.</h3>
+                    <p>Choose a song from the tracklist to explore its story.</p>
+                </article>
+            </div>
+        </section>
+        <footer class="album-footer">
+            <span>AN UNOFFICIAL FAN-MADE EXPERIENCE</span>
+            <a class="album-back" href="index.html">RETURN TO XO WORLD ↑</a>
+        </footer>
+    </main>
+    <script src="album.js"></script>
+</body>
+</html>
