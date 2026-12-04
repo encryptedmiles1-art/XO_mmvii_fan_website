@@ -11,6 +11,7 @@ const trackList = document.querySelector("#album-track-list");
 const songStory = document.querySelector("#album-song-story");
 const spotifyEmbed = document.querySelector("#spotify-embed");
 const playerInstruction = document.querySelector("#player-instruction");
+const albumArtwork = document.querySelector("#album-artwork");
 const trackHeading = document.querySelector("#tracklist-heading");
 const backLink = document.querySelector("#album-back-link");
 
@@ -139,6 +140,10 @@ async function loadAlbum() {
         const visual = albumVisuals[albumId] || albumVisuals.kissland;
         document.title = album.title + " — XO WORLD";
         title.textContent = album.title;
+        if (albumArtwork && album.artwork) {
+            albumArtwork.src = album.artwork;
+            albumArtwork.alt = album.title + " artwork";
+        }
         year.textContent = album.label || String(album.year);
         description.textContent = album.description;
         document.documentElement.style.setProperty("--album-accent", visual.accent);
