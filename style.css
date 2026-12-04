@@ -693,3 +693,128 @@ footer p {
         padding: 16px;
     }
 }
+
+
+/* Album page — cinematic Kiss Land experience */
+.album-page {
+    --album-accent: #8fc7a7;
+    --album-glow: rgba(38, 116, 78, 0.28);
+    min-height: 100vh;
+    background:
+        radial-gradient(ellipse at 12% 28%, var(--album-glow), transparent 42%),
+        radial-gradient(ellipse at 90% 85%, rgba(9, 55, 43, 0.2), transparent 38%),
+        #070b09;
+}
+.album-header {
+    min-height: 74px;
+    padding: 0 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid rgba(143, 199, 167, 0.16);
+    background: rgba(5, 10, 7, 0.82);
+    backdrop-filter: blur(16px);
+}
+.album-header a { text-decoration: none; }
+.album-back {
+    color: #b4c5ba;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+.album-back:hover { color: var(--album-accent); }
+.album-main { width: min(1180px, 86%); margin: 0 auto; padding: 76px 0 100px; }
+.album-hero {
+    min-height: 390px;
+    display: grid;
+    grid-template-columns: minmax(230px, 0.8fr) minmax(0, 1.2fr);
+    align-items: center;
+    gap: clamp(35px, 7vw, 100px);
+    padding-bottom: 70px;
+    border-bottom: 1px solid rgba(143, 199, 167, 0.2);
+}
+.album-cover-wrap {
+    position: relative;
+    padding: 18px;
+    border: 1px solid rgba(143, 199, 167, 0.22);
+    background: linear-gradient(145deg, rgba(255,255,255,.07), transparent 65%);
+    box-shadow: 0 30px 100px rgba(0,0,0,.5), 0 0 70px var(--album-glow);
+}
+.album-cover-wrap::after {
+    content: ""; position: absolute; inset: 9px;
+    border: 1px solid rgba(255,255,255,.08); pointer-events: none;
+}
+.album-cover { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
+.album-eyebrow { color: var(--album-accent); font-size: 10px; font-weight: 700; letter-spacing: 3px; }
+.album-title {
+    margin: 20px 0;
+    font: 600 clamp(54px, 9vw, 112px)/.88 "Space Grotesk", sans-serif;
+    letter-spacing: -.085em;
+    text-transform: uppercase;
+}
+.album-year { color: var(--album-accent); font-size: 11px; letter-spacing: 3px; }
+.album-description { max-width: 520px; margin-top: 24px; color: #b1b8b2; font-size: 15px; line-height: 2; }
+.album-section-heading {
+    margin: 58px 0 24px;
+    display: flex; align-items: end; justify-content: space-between; gap: 20px;
+}
+.album-section-heading h2 { font: 500 clamp(30px, 5vw, 48px) "Space Grotesk", sans-serif; letter-spacing: -.06em; }
+.album-section-heading p { color: #7f9186; font-size: 9px; letter-spacing: 2px; }
+.album-content {
+    display: grid;
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+    gap: 48px;
+}
+.album-track-list { list-style: none; border-top: 1px solid rgba(143,199,167,.2); }
+.album-track-item { border-bottom: 1px solid rgba(255,255,255,.09); }
+.album-track-button {
+    width: 100%; display: grid; grid-template-columns: 38px 1fr 20px; gap: 12px;
+    align-items: center; padding: 17px 10px; border: 0; background: transparent;
+    color: #b9c2bb; font: inherit; text-align: left; cursor: pointer;
+    transition: background .25s ease, color .25s ease;
+}
+.album-track-number { color: #718579; font-size: 10px; letter-spacing: 1px; }
+.album-track-name { font-size: 13px; letter-spacing: .5px; }
+.album-track-arrow { color: #72877a; text-align: right; }
+.album-track-button:hover, .album-track-button.is-selected {
+    background: rgba(111,177,139,.1); color: #e3eee6;
+}
+.album-track-button.is-selected .album-track-number,
+.album-track-button.is-selected .album-track-arrow { color: var(--album-accent); }
+.album-song-story {
+    min-height: 280px; position: sticky; top: 105px; align-self: start;
+    padding: clamp(25px, 4vw, 48px);
+    border: 1px solid rgba(143,199,167,.2);
+    background: linear-gradient(145deg, rgba(20,44,31,.55), rgba(5,9,7,.72));
+}
+.story-label { color: var(--album-accent); font-size: 9px; font-weight: 700; letter-spacing: 2.5px; }
+.album-song-story h3 {
+    margin: 28px 0 16px; font: 500 clamp(30px, 4vw, 46px) "Space Grotesk", sans-serif;
+    letter-spacing: -.06em;
+}
+.album-song-story p { color: #aeb8b0; font-size: 14px; line-height: 2; }
+.album-loading { color: var(--album-accent); font-size: 11px; letter-spacing: 2px; }
+.album-error { color: #e49b91; line-height: 1.8; }
+.album-footer {
+    margin-top: 80px; padding-top: 25px; border-top: 1px solid rgba(143,199,167,.15);
+    display: flex; justify-content: space-between; gap: 20px; color: #758078;
+    font-size: 9px; letter-spacing: 1.5px;
+}
+.album-explore-link {
+    display: inline-flex; align-items: center; gap: 25px; width: fit-content;
+    margin-top: 30px; padding: 14px 0; border-bottom: 1px solid var(--era-accent);
+    color: var(--era-accent); font-size: 10px; font-weight: 700; letter-spacing: 2px;
+    text-decoration: none; transition: gap .25s ease;
+}
+.album-explore-link:hover { gap: 38px; }
+.album-explore-link span { font-size: 17px; }
+@media (max-width: 760px) {
+    .album-header { padding: 0 6%; }
+    .album-main { width: 88%; padding-top: 45px; }
+    .album-hero { grid-template-columns: 1fr; gap: 30px; padding-bottom: 45px; }
+    .album-cover-wrap { width: min(100%, 340px); margin: 0 auto; }
+    .album-title { font-size: clamp(54px, 16vw, 82px); }
+    .album-section-heading { align-items: start; flex-direction: column; }
+    .album-content { grid-template-columns: 1fr; gap: 25px; }
+    .album-song-story { position: static; min-height: 220px; }
+    .album-footer { flex-direction: column; }
+}
