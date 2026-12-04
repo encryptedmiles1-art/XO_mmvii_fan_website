@@ -69,7 +69,7 @@ albums = {
         "year": 2011,
         "label": "2011 · THE FINAL CHAPTER",
         "description": "The final chapter turns inward: loneliness, consequences, emotional numbness, and the silence left after everything else fades.",
-        "spotify_uri": "spotify:album:7eTWL8t37p2ryMAme1kWLn",
+        "spotify_uri": "spotify:album:04hy4jb1GDD00otiwzsFUB",
         "player_mode": "album",
         "songs": [
             {"track": 1, "title": "D.D.", "description": "A dark reinterpretation that turns a familiar melody into something tense and unsettling."},
