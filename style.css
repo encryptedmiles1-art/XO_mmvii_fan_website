@@ -210,19 +210,30 @@ nav a:hover {
     transition: 0.3s;
 }
 
-.era-content a:hover {
-    color: #e0b0ff;
-    border-color: #e0b0ff;
+.trilogy .era-contant{
+  position: relative;
+  z-index: 1;
+  max-width: 520px;
+  margin-right: auto;
+  text-align: left;
 }
 
 .trilogy {
-
-    background-image: url("trilogy.jpg");
-    background-size: contain;
-    background-position: center;
-    background-repeat: no-repeat;
+    position: relative;
+    overflow: hidden;
+    justify-content: flex-start;
+    padding-left: clamp(30px, 10vw, 150px);
 }
-
+.era-artwork{
+  position: absolute;
+  right: 8%;
+  top: 50;
+  transform: translateY(-50%);
+  width: min(48vw, 520px);
+  hight: auto;
+  object-fit: contain;
+  opacity: 0.85;
+}
 .kissland {
       background-image: url("kissland.jpg");
      background-size: contain;
