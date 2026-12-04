@@ -308,5 +308,26 @@ nav a:hover {
     .era-content > p:nth-of-type(2) {
         font-size: 14px;
     }
+      .trilogy {
+        justify-content: center;
+        align-items: flex-end;
+        padding: 40px 24px;
+        min-height: 100vh;
+    }
+
+    .trilogy .era-artwork {
+        width: 85%;
+        max-width: 430px;
+        right: 50%;
+        top: 5%;
+        transform: translateX(50%);
+        opacity: 0.5;
+    }
+
+    .trilogy .era-content {
+        max-width: 100%;
+        margin: 0;
+        text-align: left;
+    }
 
   }
