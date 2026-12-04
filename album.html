@@ -16,19 +16,37 @@
         <a class="brand" href="index.html">XO<span>.</span></a>
         <a class="album-back" href="index.html#kissland">← BACK TO THE ERAS</a>
     </header>
+
     <main class="album-main">
-        <p class="album-loading" id="album-status">ENTERING THE ALBUM...</p>
+        <p class="album-loading" id="album-status">TUNING INTO THE FREQUENCY...</p>
+
         <section class="album-hero" aria-labelledby="album-title">
-            <div class="album-cover-wrap">
-                <img class="album-cover" id="album-cover" src="kissland.jpg" alt="Kiss Land album artwork">
-            </div>
             <div class="album-intro">
                 <p class="album-eyebrow">XO WORLD · THE ALBUM EXPERIENCE</p>
                 <h1 class="album-title" id="album-title">KISS LAND</h1>
                 <p class="album-year" id="album-year">2013 · THE WORLD BEYOND</p>
                 <p class="album-description" id="album-description">A strange new world of neon lights, isolation, and obsession.</p>
             </div>
+
+            <div class="album-player-shell">
+                <div class="player-topline">
+                    <span><i></i> NOW PLAYING</span>
+                    <span class="player-provider">POWERED BY SPOTIFY</span>
+                </div>
+                <iframe
+                    id="spotify-player"
+                    class="spotify-player"
+                    title="Play Kiss Land by The Weeknd on Spotify"
+                    src="https://open.spotify.com/embed/album/3hhDpPtCFuQbppwYgsVhMO?utm_source=generator&theme=0"
+                    width="100%"
+                    height="352"
+                    frameborder="0"
+                    allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                    loading="lazy">
+                </iframe>
+            </div>
         </section>
+
         <section aria-labelledby="tracklist-heading">
             <div class="album-section-heading">
                 <h2 id="tracklist-heading">THE TRACKLIST</h2>
@@ -43,6 +61,7 @@
                 </article>
             </div>
         </section>
+
         <footer class="album-footer">
             <span>AN UNOFFICIAL FAN-MADE EXPERIENCE</span>
             <a class="album-back" href="index.html">RETURN TO XO WORLD ↑</a>
