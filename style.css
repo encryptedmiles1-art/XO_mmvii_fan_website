@@ -818,3 +818,107 @@ footer p {
     .album-song-story { position: static; min-height: 220px; }
     .album-footer { flex-direction: column; }
 }
+
+
+/* XO WORLD — in-page Spotify player and album atmosphere */
+.album-page {
+    background:
+        radial-gradient(ellipse at 18% 20%, rgba(34, 120, 77, .24), transparent 38%),
+        radial-gradient(ellipse at 82% 35%, rgba(12, 77, 62, .18), transparent 36%),
+        linear-gradient(145deg, #050907 0%, #09130e 48%, #050807 100%);
+}
+.album-main { padding-top: 42px; }
+.album-loading { margin-bottom: 20px; }
+.album-hero {
+    min-height: 0;
+    display: grid;
+    grid-template-columns: minmax(250px, .78fr) minmax(0, 1.22fr);
+    align-items: center;
+    gap: clamp(28px, 5vw, 68px);
+    padding: 26px 0 64px;
+}
+.album-intro { position: relative; z-index: 1; }
+.album-title { text-shadow: 0 0 42px rgba(116, 205, 151, .12); }
+.album-player-shell {
+    position: relative;
+    min-width: 0;
+    padding: 13px;
+    border: 1px solid rgba(143, 199, 167, .48);
+    border-radius: 18px;
+    background:
+        linear-gradient(135deg, rgba(35, 79, 54, .32), rgba(4, 12, 8, .9) 58%),
+        rgba(3, 8, 5, .9);
+    box-shadow: 0 24px 75px rgba(0, 0, 0, .48), 0 0 45px rgba(54, 151, 96, .13), inset 0 0 28px rgba(118, 194, 145, .05);
+}
+.album-player-shell::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    pointer-events: none;
+    background: linear-gradient(125deg, rgba(174, 232, 190, .24), transparent 35%, transparent 70%, rgba(80, 174, 123, .2));
+    opacity: .7;
+}
+.player-topline {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 4px 5px 13px;
+    color: #b5d8c0;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+}
+.player-topline > span:first-child { display: inline-flex; align-items: center; gap: 9px; }
+.player-topline i {
+    width: 7px;
+    height: 7px;
+    display: inline-block;
+    border-radius: 50%;
+    background: #8fc7a7;
+    box-shadow: 0 0 12px #8fc7a7;
+}
+.player-provider { color: #74877a; font-size: 8px; }
+.spotify-player {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: 100%;
+    border: 0;
+    border-radius: 12px;
+    background: #101b14;
+}
+.album-explore-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    width: fit-content;
+    margin-top: 30px;
+    padding: 13px 19px;
+    border: 1px solid rgba(131, 182, 155, .58);
+    border-radius: 5px;
+    background: rgba(19, 47, 32, .32);
+    color: #a8d5bc;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.7px;
+    text-decoration: none;
+    transition: background .2s ease, border-color .2s ease;
+}
+.album-explore-link:hover {
+    gap: 18px;
+    border-color: var(--era-accent);
+    background: rgba(65, 119, 83, .2);
+}
+.album-explore-link span { font-size: 15px; }
+@media (max-width: 760px) {
+    .album-main { padding-top: 34px; }
+    .album-hero { grid-template-columns: 1fr; gap: 28px; padding-top: 8px; }
+    .album-player-shell { padding: 10px; }
+    .spotify-player { height: 352px; }
+    .player-topline { font-size: 8px; }
+}
