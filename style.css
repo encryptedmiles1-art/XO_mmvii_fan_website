@@ -216,6 +216,8 @@ nav a:hover {
   max-width: 520px;
   margin-right: auto;
   text-align: left;
+  position: relative;
+  z-index: 2;
 }
 
 .trilogy {
