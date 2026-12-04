@@ -1,5 +1,6 @@
 from http.server import HTTPServer, BaseHTTPRequestHandler
 import json
+import os
 
 
 # Our first album: Kiss Land.
@@ -114,8 +115,10 @@ class XOHandler(BaseHTTPRequestHandler):
             })
 
 
-server = HTTPServer(("localhost", 8000), XOHandler)
+host = "0.0.0.0"
+port = int(os.environ.get("PORT", 8000))
+server = HTTPServer((host, port), XOHandler)
 
-print("XO WORLD API is running at http://localhost:8000")
+print(f"XO WORLD API is running on {host}:{port}")
 
 server.serve_forever()
