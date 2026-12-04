@@ -1071,3 +1071,47 @@ footer p {
     .album-cover-image { width: 132px; margin-bottom: 22px; }
     .trilogy-card-art { width: 96px; margin-top: 42px; }
 }
+
+
+/* Discography-wide album navigation */
+.album-era-navigation {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin: 58px 0 10px;
+}
+.album-era-navigation a {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 21px 23px;
+    border: 1px solid color-mix(in srgb, var(--album-accent, #8fc7a7) 28%, transparent);
+    background: linear-gradient(135deg, color-mix(in srgb, var(--album-accent, #8fc7a7) 9%, transparent), rgba(0,0,0,.12));
+    text-decoration: none;
+    transition: border-color .2s ease, transform .2s ease, background .2s ease;
+}
+.album-era-navigation a:hover {
+    transform: translateY(-3px);
+    border-color: var(--album-accent, #8fc7a7);
+    background: color-mix(in srgb, var(--album-accent, #8fc7a7) 12%, transparent);
+}
+.album-era-navigation span {
+    color: #89918b;
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+.album-era-navigation strong {
+    overflow-wrap: anywhere;
+    color: #dce5de;
+    font: 600 clamp(12px, 1.5vw, 17px) "Space Grotesk", sans-serif;
+    letter-spacing: .4px;
+}
+.album-era-navigation .album-era-next { text-align: right; }
+.album-era-navigation .is-disabled { opacity: .48; }
+.album-page .album-player-shell iframe { min-height: 352px; }
+@media (max-width: 600px) {
+    .album-era-navigation { grid-template-columns: 1fr; }
+    .album-era-navigation .album-era-next { text-align: left; }
+}
