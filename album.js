@@ -10,6 +10,7 @@ const trackCount = document.querySelector("#track-count");
 const trackList = document.querySelector("#album-track-list");
 const songStory = document.querySelector("#album-song-story");
 const spotifyEmbed = document.querySelector("#spotify-embed");
+const playerInstruction = document.querySelector("#player-instruction");
 const trackHeading = document.querySelector("#tracklist-heading");
 const backLink = document.querySelector("#album-back-link");
 
@@ -40,9 +41,11 @@ let currentAlbum = null;
 
 function loadSpotifyTrack(trackNumber) {
     const uri = kissLandSpotifyTracks[trackNumber];
-    if (!uri || !spotifyController || !spotifyControllerReady) return;
+    if (!uri) return;
     currentSpotifyUri = uri;
-    spotifyController.loadEntity(uri);
+    if (spotifyController && spotifyControllerReady) {
+        spotifyController.loadEntity(uri);
+    }
 }
 
 function initializeSpotifyPlayer(IFrameAPI) {
@@ -51,7 +54,7 @@ function initializeSpotifyPlayer(IFrameAPI) {
     const isFullAlbumPlayer = currentAlbum.player_mode === "album";
     const initialUri = isFullAlbumPlayer
         ? currentAlbum.spotify_uri
-        : (kissLandSpotifyTracks[1] || currentAlbum.spotify_uri);
+        : (currentSpotifyUri || kissLandSpotifyTracks[1] || currentAlbum.spotify_uri);
 
     IFrameAPI.createController(
         spotifyEmbed,
@@ -65,6 +68,9 @@ function initializeSpotifyPlayer(IFrameAPI) {
 
             spotifyController.addListener("ready", () => {
                 spotifyControllerReady = true;
+                if (!isFullAlbumPlayer && currentSpotifyUri && currentSpotifyUri !== initialUri) {
+                    spotifyController.loadEntity(currentSpotifyUri);
+                }
                 statusText.textContent = isFullAlbumPlayer
                     ? "MIXTAPE PLAYER CONNECTED · CHOOSE A SONG IN THE PLAYER"
                     : "KISS LAND FREQUENCY CONNECTED · SELECT A TRACK BELOW";
@@ -112,8 +118,10 @@ function showSong(song, selectedButton) {
 
     if (currentAlbum && currentAlbum.player_mode === "tracks") {
         loadSpotifyTrack(song.track);
+        if (playerInstruction) playerInstruction.textContent = "The selected song is loaded in this player.";
     } else {
         statusText.textContent = "STORY SELECTED · PLAY THIS SONG IN THE SPOTIFY PLAYER ABOVE";
+        if (playerInstruction) playerInstruction.textContent = "Play any song using the tracklist inside this Spotify player. Select a title below to read its story.";
     }
 }
 
@@ -124,7 +132,9 @@ async function loadAlbum() {
 
         const album = await response.json();
         currentAlbum = album;
-        currentSpotifyUri = album.spotify_uri;
+        currentSpotifyUri = album.player_mode === "album"
+            ? album.spotify_uri
+            : kissLandSpotifyTracks[1];
 
         const visual = albumVisuals[albumId] || albumVisuals.kissland;
         document.title = album.title + " — XO WORLD";
@@ -139,11 +149,13 @@ async function loadAlbum() {
             backLink.textContent = "← BACK TO TRILOGY";
             trackHeading.textContent = "THE TRACK STORIES";
             trackCount.textContent = String(album.songs.length).padStart(2, "0") + " TRACKS · PLAY ABOVE";
+            if (playerInstruction) playerInstruction.textContent = "Play songs using the tracklist inside this Spotify player. Select a title below to explore its story.";
         } else {
             backLink.href = "index.html#kissland";
             backLink.textContent = "← BACK TO THE ERAS";
             trackHeading.textContent = "THE TRACKLIST";
             trackCount.textContent = String(album.songs.length).padStart(2, "0") + " TRACKS";
+            if (playerInstruction) playerInstruction.textContent = "Select a track below to load it into this player.";
         }
 
         trackList.replaceChildren();
