@@ -14,6 +14,8 @@ const playerInstruction = document.querySelector("#player-instruction");
 const albumArtwork = document.querySelector("#album-artwork");
 const trackHeading = document.querySelector("#tracklist-heading");
 const backLink = document.querySelector("#album-back-link");
+const previousLink = document.querySelector("#album-previous");
+const nextLink = document.querySelector("#album-next");
 
 const kissLandSpotifyTracks = {
     1: "spotify:track:5ZicFGBDAi9J2YCVesboUp",
@@ -32,8 +34,27 @@ const albumVisuals = {
     kissland: { accent: "#8fc7a7", glow: "rgba(38, 116, 78, 0.28)" },
     houseofballoons: { accent: "#c6a0e2", glow: "rgba(107, 59, 139, 0.3)" },
     thursday: { accent: "#b4a6d8", glow: "rgba(75, 62, 128, 0.3)" },
-    echoesofsilence: { accent: "#9ca7c7", glow: "rgba(55, 70, 112, 0.3)" }
+    echoesofsilence: { accent: "#9ca7c7", glow: "rgba(55, 70, 112, 0.3)" },
+    bbtm: { accent: "#d7a2a0", glow: "rgba(135, 48, 53, 0.3)" },
+    starboy: { accent: "#d6b46e", glow: "rgba(139, 103, 38, 0.3)" },
+    mdm: { accent: "#b6a3bf", glow: "rgba(91, 65, 109, 0.3)" },
+    afterhours: { accent: "#e06b63", glow: "rgba(142, 30, 28, 0.34)" },
+    dawnfm: { accent: "#a8b6c9", glow: "rgba(62, 86, 119, 0.3)" },
+    hurryuptomorrow: { accent: "#d6c3bb", glow: "rgba(127, 91, 83, 0.3)" }
 };
+
+const albumOrder = [
+    { id: "houseofballoons", title: "HOUSE OF BALLOONS", href: "album.html?album=houseofballoons" },
+    { id: "thursday", title: "THURSDAY", href: "album.html?album=thursday" },
+    { id: "echoesofsilence", title: "ECHOES OF SILENCE", href: "album.html?album=echoesofsilence" },
+    { id: "kissland", title: "KISS LAND", href: "album.html?album=kissland" },
+    { id: "bbtm", title: "BEAUTY BEHIND THE MADNESS", href: "album.html?album=bbtm" },
+    { id: "starboy", title: "STARBOY", href: "album.html?album=starboy" },
+    { id: "mdm", title: "MY DEAR MELANCHOLY,", href: "album.html?album=mdm" },
+    { id: "afterhours", title: "AFTER HOURS", href: "album.html?album=afterhours" },
+    { id: "dawnfm", title: "DAWN FM", href: "album.html?album=dawnfm" },
+    { id: "hurryuptomorrow", title: "HURRY UP TOMORROW", href: "album.html?album=hurryuptomorrow" }
+];
 
 let spotifyController = null;
 let spotifyControllerReady = false;
@@ -73,7 +94,7 @@ function initializeSpotifyPlayer(IFrameAPI) {
                     spotifyController.loadEntity(currentSpotifyUri);
                 }
                 statusText.textContent = isFullAlbumPlayer
-                    ? "MIXTAPE PLAYER CONNECTED · CHOOSE A SONG IN THE PLAYER"
+                    ? "ALBUM PLAYER CONNECTED · CHOOSE A SONG IN THE PLAYER"
                     : "KISS LAND FREQUENCY CONNECTED · SELECT A TRACK BELOW";
             });
 
@@ -149,18 +170,33 @@ async function loadAlbum() {
         document.documentElement.style.setProperty("--album-accent", visual.accent);
         document.documentElement.style.setProperty("--album-glow", visual.glow);
 
-        if (albumId !== "kissland") {
-            backLink.href = "trilogy.html";
-            backLink.textContent = "← BACK TO TRILOGY";
-            trackHeading.textContent = "THE TRACK STORIES";
-            trackCount.textContent = String(album.songs.length).padStart(2, "0") + " TRACKS · PLAY ABOVE";
-            if (playerInstruction) playerInstruction.textContent = "Play songs using the tracklist inside this Spotify player. Select a title below to explore its story.";
-        } else {
-            backLink.href = "index.html#kissland";
-            backLink.textContent = "← BACK TO THE ERAS";
-            trackHeading.textContent = "THE TRACKLIST";
-            trackCount.textContent = String(album.songs.length).padStart(2, "0") + " TRACKS";
-            if (playerInstruction) playerInstruction.textContent = "Select a track below to load it into this player.";
+        const currentIndex = albumOrder.findIndex((item) => item.id === albumId);
+        const isTrilogyMixtape = ["houseofballoons", "thursday", "echoesofsilence"].includes(albumId);
+        backLink.href = isTrilogyMixtape ? "trilogy.html" : "index.html#" + albumId;
+        backLink.textContent = isTrilogyMixtape ? "← BACK TO TRILOGY" : "← BACK TO THE ERAS";
+        trackHeading.textContent = albumId === "kissland" ? "THE TRACKLIST" : "THE TRACK STORIES";
+        trackCount.textContent = albumId === "kissland"
+            ? String(album.songs.length).padStart(2, "0") + " TRACKS"
+            : String(album.songs.length).padStart(2, "0") + " TRACKS · PLAY ABOVE";
+        if (playerInstruction) {
+            playerInstruction.textContent = albumId === "kissland"
+                ? "Select a track below to load it into this player."
+                : "Play the full album using the Spotify tracklist above. Select any title here to explore its story.";
+        }
+
+        if (previousLink && nextLink && currentIndex !== -1) {
+            const previous = albumOrder[currentIndex - 1];
+            const next = albumOrder[currentIndex + 1];
+            previousLink.href = previous ? previous.href : "trilogy.html";
+            previousLink.innerHTML = previous
+                ? "<span>PREVIOUS ERA</span><strong>← " + previous.title + "</strong>"
+                : "<span>BACK TO THE ORIGIN</span><strong>← TRILOGY</strong>";
+            nextLink.href = next ? next.href : "index.html#about";
+            nextLink.innerHTML = next
+                ? "<span>NEXT ERA</span><strong>" + next.title + " →</strong>"
+                : "<span>THE FINAL CHAPTER</span><strong>THE JOURNEY ENDS →</strong>";
+            previousLink.classList.toggle("is-disabled", !previous);
+            nextLink.classList.toggle("is-disabled", !next);
         }
 
         trackList.replaceChildren();
